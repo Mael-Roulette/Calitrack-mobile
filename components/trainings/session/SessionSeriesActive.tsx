@@ -3,9 +3,9 @@ import { getExerciseImage } from "@/constants/exercises";
 import { Series } from "@/types";
 import WheelPicker from "@quidone/react-native-wheel-picker";
 import WheelPickerFeedback from "@quidone/react-native-wheel-picker-feedback";
+import { Image } from "expo-image";
 import { useEffect, useMemo, useState } from "react";
 import {
-  Image,
   ScrollView,
   Text,
   View
@@ -79,7 +79,9 @@ export default function SessionSeriesActive ( {
             <View className="w-full h-[180px] justify-center items-center rounded-2xl bg-secondary overflow-hidden mb-5">
               <Image
                 source={ getExerciseImage( exercise.image ) }
-                style={ { width: 220, height: 220 } }
+                style={ { width: "100%", height: "100%" } }
+                contentFit="cover"
+                contentPosition={ "center" }
               />
             </View>
           )}
