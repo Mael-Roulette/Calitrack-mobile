@@ -1,4 +1,3 @@
-import { NotificationService } from "@/services/notification";
 import { useAuthStore } from "@/store";
 import { useFonts } from "expo-font";
 import * as NavigationBar from "expo-navigation-bar";
@@ -40,9 +39,6 @@ export default function RootLayout () {
         await NavigationBar.setButtonStyleAsync( "dark" );
       } )();
     }
-
-    // Demande la permission d'envoyer des notifications
-    NotificationService.getInstance().requestPermissions();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [] );
 

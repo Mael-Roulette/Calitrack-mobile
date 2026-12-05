@@ -27,6 +27,8 @@ export const appwriteConfig = {
   sessionCollectionId: process.env.EXPO_PUBLIC_APPWRITE_SESSION_COLLECTION_ID!,
   performanceCollectionId: process.env.EXPO_PUBLIC_APPWRITE_PERFORMANCE_COLLECTION_ID!,
   deleteAccountFunctionId: process.env.EXPO_PUBLIC_APPWRITE_DELETE_ACCOUNT_FUNCTION_ID!,
+  pushNotificationFunctionId: process.env.EXPO_PUBLIC_APPWRITE_PUSH_NOTIFICATION_FUNCTION_ID!,
+  pushProviderId: process.env.APPWRITE_PUSH_PROVIDER_ID!,
 };
 
 export const client = new Client();
@@ -43,7 +45,6 @@ export const storage = new Storage( client );
 export const functions = new Functions( client );
 
 export const push = new Push( client );
-export const subscription = push.subscribe( ( message ) => {
-  const { notification, data } = JSON.parse( message.data );
-  console.log( notification?.title, notification?.body, data );
+export const subscription = push.subscribe( () => {}, {
+  notifyInForeground: true
 } );

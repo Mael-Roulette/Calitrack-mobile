@@ -1,6 +1,5 @@
 import CustomButton from "@/components/ui/CustomButton";
 import { STORAGE_KEYS } from "@/constants/storageKeys";
-import { NotificationService } from "@/services/notification";
 import { getBoolean } from "@/utils/local-storage";
 import {
   clearRestTimerState,
@@ -36,7 +35,6 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
   const player = useAudioPlayer( audioSource );
 
   const endTimeRef = useRef( Date.now() + restTime * 1000 );
-  const notificationService = NotificationService.getInstance();
 
   /**
    * INIT TIMER
@@ -54,9 +52,8 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
 
     return () => {
       clearRestTimerState();
-      notificationService.cancelRestEndNotification();
     };
-  }, [ notificationService, restTime ] );
+  }, [ restTime ] );
 
   /**
    * TIMER LOOP (UI only)
@@ -100,18 +97,11 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
 
         return;
       }
-
-      if ( remaining > 0 ) {
-        const notifEnabled = await getBoolean( STORAGE_KEYS.REST_NOTIFICATION_ENABLED, false );
-        if ( notifEnabled ) {
-          notificationService.scheduleRestEndNotification( endTime );
-        }
-      }
     };
 
     const sub = AppState.addEventListener( "change", handleAppStateChange );
     return () => sub.remove();
-  }, [ notificationService ] );
+  }, [] );
 
   const toggleTimer = () => {
     if ( !isRunning ) {
@@ -127,13 +117,11 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
     setTimeRemaining( 0 );
     setIsRunning( false );
     clearRestTimerState();
-    notificationService.cancelRestEndNotification();
     onRestComplete();
   };
 
   const handleContinue = () => {
     clearRestTimerState();
-    notificationService.cancelRestEndNotification();
     onRestComplete();
   };
 

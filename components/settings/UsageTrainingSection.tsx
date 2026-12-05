@@ -8,11 +8,6 @@ interface UsageTrainingSectionProps {
   toggleKeepAwake: () => Promise<void>,
 
   // Props pour la gestion des notifications de l'entrainement
-  isRestNotificationAvailable: boolean,
-  isRestNotificationActive: boolean,
-  toggleRestNotification: () => Promise<void>
-
-  // Props pour la gestion des notifications de l'entrainement
   isRestSoundActive: boolean,
   toggleRestSound: () => Promise<void>
 }
@@ -21,9 +16,6 @@ export default function UsageTrainingSection ( {
   isKeepAwakeAvailable,
   isKeepAwakeActive,
   toggleKeepAwake,
-  isRestNotificationAvailable,
-  isRestNotificationActive,
-  toggleRestNotification,
   isRestSoundActive,
   toggleRestSound
 }: UsageTrainingSectionProps ) {
@@ -48,26 +40,6 @@ export default function UsageTrainingSection ( {
           </>
         )}
 
-      </View>
-
-      <View className="mt-8">
-        <Text className="title-2 mb-1">Notifications de fin de repos : </Text>
-        {!isRestNotificationAvailable ? (
-          <Text className="text-red-500 mb-2">
-            Cette fonctionnalité n&apos;est pas prise en charge sur cet appareil.
-          </Text>
-        ) : (
-          <>
-            <Text className="indicator-text mb-2">
-              Vous recevrez une notification lorsque votre temps de repos est terminé, même si l&apos;application est en arrière-plan ou si votre écran est éteint.
-            </Text>
-            <CustomButton
-              title={ isRestNotificationActive ? "Actif" : "Non actif" }
-              onPress={ toggleRestNotification }
-              variant={ isRestNotificationActive ? "secondary" : "primary" }
-            />
-          </>
-        )}
       </View>
 
       <View className="mt-8">

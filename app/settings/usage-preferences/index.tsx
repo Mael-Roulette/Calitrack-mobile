@@ -1,7 +1,6 @@
 import PageHeaderWithTabs from "@/components/headers/PageHeaderWithTabs";
 import UsageTrainingSection from "@/components/settings/UsageTrainingSection";
 import { useKeepAwakePreference } from "@/hooks/preferences/useKeepAwakePreference";
-import { useRestNotificationPreference } from "@/hooks/preferences/useRestNotificationPreference";
 import { useRestSoundPreference } from "@/hooks/preferences/useRestSoundPreference";
 import { useState } from "react";
 import { ScrollView, View } from "react-native";
@@ -19,12 +18,6 @@ const Index = () => {
     toggle: toggleKeepAwake,
   } = useKeepAwakePreference();
 
-  const {
-    isAvailable: isRestNotificationAvailable,
-    isActive: isRestNotificationActive,
-    toggle: toggleRestNotification,
-  } = useRestNotificationPreference();
-
   const { isActive: isRestSoundActive, toggle: toggleRestSound } = useRestSoundPreference();
 
   return (
@@ -41,15 +34,12 @@ const Index = () => {
             <UsageGeneralSection
             />
           ) : (
-            
+
           )} */}
           <UsageTrainingSection
             isKeepAwakeActive={ isKeepAwakeActive }
             isKeepAwakeAvailable={ isKeepAwakeAvailable }
             toggleKeepAwake={ toggleKeepAwake }
-            isRestNotificationActive={ isRestNotificationActive }
-            isRestNotificationAvailable={ isRestNotificationAvailable }
-            toggleRestNotification={ toggleRestNotification }
             isRestSoundActive={ isRestSoundActive }
             toggleRestSound={ toggleRestSound }
           />
