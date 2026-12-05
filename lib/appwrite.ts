@@ -3,9 +3,11 @@ import {
   Avatars,
   Client,
   Functions,
+  Push,
   Storage,
   TablesDB
 } from "react-native-appwrite";
+import "react-native-url-polyfill/auto";
 
 export const appwriteConfig = {
   endpoint: process.env.EXPO_PUBLIC_APPWRITE_ENDPOINT!,
@@ -39,3 +41,9 @@ export const tablesDB = new TablesDB( client );
 export const avatars = new Avatars( client );
 export const storage = new Storage( client );
 export const functions = new Functions( client );
+
+export const push = new Push( client );
+export const subscription = push.subscribe( ( message ) => {
+  const { notification, data } = JSON.parse( message.data );
+  console.log( notification?.title, notification?.body, data );
+} );

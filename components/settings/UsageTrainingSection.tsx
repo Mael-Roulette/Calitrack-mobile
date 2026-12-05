@@ -41,8 +41,9 @@ export default function UsageTrainingSection ( {
               Pendant vos entraînements, l&apos;écran restera allumé afin d&apos;éviter la mise en veille automatique.
             </Text>
             <CustomButton
-              title={ isKeepAwakeActive ? "Désactiver" : "Activer" }
+              title={ isKeepAwakeActive ? "Actif" : "Non actif" }
               onPress={ toggleKeepAwake }
+              variant={ isKeepAwakeActive ? "secondary" : "primary" }
             />
           </>
         )}
@@ -61,21 +62,23 @@ export default function UsageTrainingSection ( {
               Vous recevrez une notification lorsque votre temps de repos est terminé, même si l&apos;application est en arrière-plan ou si votre écran est éteint.
             </Text>
             <CustomButton
-              title={ isRestNotificationActive ? "Désactiver" : "Activer" }
+              title={ isRestNotificationActive ? "Actif" : "Non actif" }
               onPress={ toggleRestNotification }
+              variant={ isRestNotificationActive ? "secondary" : "primary" }
             />
           </>
         )}
       </View>
 
       <View className="mt-8">
-        <Text className="title-2 mb-1">Notifications de fin de repos : </Text>
+        <Text className="title-2 mb-1">Son de fin de repos : </Text>
         <Text className="indicator-text mb-2">
           Un signal sonore sera joué à la fin de chaque période de repos si cette option est activée.
         </Text>
         <CustomButton
-          title={ isRestSoundActive ? "Désactiver" : "Activer" }
+          title={ isRestSoundActive ? "Actif" : "Non actif" }
           onPress={ toggleRestSound }
+          variant={ isRestSoundActive ? "secondary" : "primary" }
         />
       </View>
     </View>

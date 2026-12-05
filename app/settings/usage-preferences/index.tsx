@@ -41,16 +41,7 @@ const Index = () => {
             <UsageGeneralSection
             />
           ) : (
-            <UsageTrainingSection
-              isKeepAwakeActive={ isKeepAwakeActive }
-              isKeepAwakeAvailable={ isKeepAwakeAvailable }
-              toggleKeepAwake={ toggleKeepAwake }
-              isRestNotificationActive={ isRestNotificationActive }
-              isRestNotificationAvailable={ isRestNotificationAvailable }
-              toggleRestNotification={ toggleRestNotification }
-              isRestSoundActive={ isRestSoundActive }
-              toggleRestSound={ toggleRestSound }
-            />
+            
           )} */}
           <UsageTrainingSection
             isKeepAwakeActive={ isKeepAwakeActive }

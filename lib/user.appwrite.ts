@@ -6,6 +6,7 @@ import {
   appwriteConfig,
   avatars,
   functions,
+  push,
   tablesDB
 } from "./appwrite";
 import { deleteFile, getFileIdFromUrl } from "./bucket.appwrite";
@@ -147,6 +148,8 @@ export const deleteAccount = async (): Promise<void> => {
       throw new Error( ( execution as any ).stderr || "Delete function failed" );
     }
 
+    push.close();
+
     await tablesDB.deleteRow( {
       databaseId: appwriteConfig.databaseId,
       tableId: appwriteConfig.userCollectionId,
@@ -164,6 +167,7 @@ export const deleteAccount = async (): Promise<void> => {
  */
 export const logout = async (): Promise<void> => {
   try {
+    push.close();
     await account.deleteSession( { sessionId: "current" } );
     resetAllStores();
   } catch ( e ) {
