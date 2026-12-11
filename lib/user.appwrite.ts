@@ -10,6 +10,7 @@ import {
   tablesDB
 } from "./appwrite";
 import { deleteFile, getFileIdFromUrl } from "./bucket.appwrite";
+import { unregisterPush } from "./notification.appwrite";
 
 /**
  * Permet de créer un nouvel utilisateur
@@ -167,7 +168,7 @@ export const deleteAccount = async (): Promise<void> => {
  */
 export const logout = async (): Promise<void> => {
   try {
-    push.close();
+    unregisterPush();
     await account.deleteSession( { sessionId: "current" } );
     resetAllStores();
   } catch ( e ) {

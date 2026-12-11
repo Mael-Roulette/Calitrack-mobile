@@ -8,6 +8,7 @@ import { useEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import "./globals.css";
+import { registerForPush } from "@/lib/notification.appwrite";
 
 Notifications.setNotificationHandler( {
   handleNotification: async () => ( {
@@ -42,9 +43,17 @@ export default function RootLayout () {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [] );
 
+  useEffect( () => {
+    if ( isAuthenticated ) {
+      registerForPush().catch( console.error );
+    }
+  }, [ isAuthenticated ] );
+
   if ( !fontsLoaded || isLoading ) {
     return null;
   }
+
+  Notifications.requestPermissionsAsync();
 
   return (
     <SafeAreaView style={ { flex: 1, backgroundColor: "#FC7942" } }>

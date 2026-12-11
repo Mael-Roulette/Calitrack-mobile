@@ -42,7 +42,12 @@ export default {
     blockedPermissions: [
       'android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK',
       'android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING',
+      'android.permission.RECORD_AUDIO'
     ],
+    permissions: [
+      'android.permission.RECEIVE_BOOT_COMPLETED',
+      'android.permission.SCHEDULE_EXACT_ALARM'
+    ]
   },
   web: {
     bundler: 'metro',
@@ -69,6 +74,12 @@ export default {
         photosPermission:
           "L'application nécessite l'accès à vos photos pour que vous puissiez choisir une image de profil.",
       },
+    ],
+    [
+      "expo-secure-store",
+      {
+        "configureAndroidBackup": true,
+      }
     ],
     'expo-notifications',
     '@react-native-firebase/app',

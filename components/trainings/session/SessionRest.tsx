@@ -9,6 +9,7 @@ import {
 } from "@/utils/restTimer";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAudioPlayer } from "expo-audio";
+import * as Notifications from "expo-notifications";
 import { useEffect, useRef, useState } from "react";
 import { AppState, AppStateStatus, ScrollView, Text, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
@@ -30,16 +31,39 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
   const [ isRunning, setIsRunning ] = useState( true );
   const [ tempTime, setTempTime ] = useState<number>( restTime );
 
-  // Récupération et initialisation de l'audio
   const audioSource = require( "@/assets/audios/rest-timer-1.mp3" );
   const player = useAudioPlayer( audioSource );
 
   const endTimeRef = useRef( Date.now() + restTime * 1000 );
 
-  /**
-   * INIT TIMER
-   * notif uniquement si app en background
-   */
+  const notificationIdRef = useRef<string | null>( null );
+  const isRunningRef = useRef( isRunning );
+  isRunningRef.current = isRunning;
+
+  const cancelNotification = async () => {
+    if ( notificationIdRef.current ) {
+      await Notifications.cancelScheduledNotificationAsync( notificationIdRef.current );
+      notificationIdRef.current = null;
+    }
+  };
+
+  const scheduleRestNotification = async ( seconds: number ) => {
+    await cancelNotification();
+    if ( seconds <= 0 ) return;
+
+    notificationIdRef.current = await Notifications.scheduleNotificationAsync( {
+      content: {
+        title: "Le repos est terminé !",
+        body: `C'est l'heure de retourner s'entraîner, c'est parti pour : ${nextExercise}.`,
+      },
+      trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
+        seconds: Math.max( 1, Math.round( seconds ) ),
+        channelId: "rest-timer",
+      },
+    } );
+  };
+
   useEffect( () => {
     const endTime = Date.now() + restTime * 1000;
 
@@ -49,15 +73,15 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
     setIsRunning( true );
 
     saveRestTimerState( endTime );
+    scheduleRestNotification( restTime );
 
     return () => {
       clearRestTimerState();
+      cancelNotification();
     };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ restTime ] );
 
-  /**
-   * TIMER LOOP (UI only)
-   */
   useEffect( () => {
     if ( !isRunning ) return;
 
@@ -68,6 +92,8 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
 
       if ( remaining <= 0 ) {
         setIsRunning( false );
+        await cancelNotification();
+
         const soundEnabled = await getBoolean( STORAGE_KEYS.REST_SOUND_ENABLED, false );
         if ( soundEnabled ) {
           player.play();
@@ -78,36 +104,35 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
     return () => clearInterval( interval );
   }, [ isRunning, player ] );
 
-  /**
-   * APP STATE HANDLER
-   */
   useEffect( () => {
     const handleAppStateChange = async ( state: AppStateStatus ) => {
+      if ( state !== "active" ) return;
+      if ( !isRunningRef.current ) return;
+
       const stored = await getRestTimerState();
-      const endTime = stored?.endTime ?? endTimeRef.current;
-      const remaining = getRemainingSeconds( endTime );
+      const remaining = getRemainingSeconds( stored?.endTime ?? endTimeRef.current );
+      setTimeRemaining( remaining );
+      setIsRunning( remaining > 0 );
 
-      if ( state === "active" ) {
-        setTimeRemaining( remaining );
-        setIsRunning( remaining > 0 );
-
-        if ( remaining <= 0 ) {
-          clearRestTimerState();
-        }
-
-        return;
+      if ( remaining <= 0 ) {
+        await cancelNotification();
+        clearRestTimerState();
       }
     };
 
     const sub = AppState.addEventListener( "change", handleAppStateChange );
     return () => sub.remove();
-  }, [] );
+  }, [ nextExercise ] );
 
   const toggleTimer = () => {
     if ( !isRunning ) {
-      endTimeRef.current = Date.now() + tempTime * 1000;
+      const endTime = Date.now() + tempTime * 1000;
+      endTimeRef.current = endTime;
+      saveRestTimerState( endTime );
+      scheduleRestNotification( tempTime );
     } else {
       setTempTime( getRemainingSeconds( endTimeRef.current ) );
+      cancelNotification();
     }
 
     setIsRunning( !isRunning );
@@ -116,11 +141,13 @@ const SessionRest = ( { restTime, onRestComplete, nextExercise }: SessionRestPro
   const skipRest = () => {
     setTimeRemaining( 0 );
     setIsRunning( false );
+    cancelNotification();
     clearRestTimerState();
     onRestComplete();
   };
 
   const handleContinue = () => {
+    cancelNotification();
     clearRestTimerState();
     onRestComplete();
   };
