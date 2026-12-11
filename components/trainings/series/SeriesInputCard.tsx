@@ -56,7 +56,7 @@ export default function SeriesInputCard ( {
               <Image
                 source={ imageSource }
                 style={ { width: "100%", height: "100%" } }
-                contentFit="contain"
+                contentFit="cover"
               />
             ) : (
               <Feather name="activity" size={ 20 } color="#FFF9F7" />
