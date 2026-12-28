@@ -52,8 +52,8 @@ const useWeeksStore = create<WeekStoreProps>( ( set, get ) => ( {
     set( { isLoading: true, error: null } );
 
     try {
-      const weeks = await getUserWeeks() as unknown as Week[];
-      set( { weeks: weeks || [], error: null } );
+      const weeks = await getUserWeeks();
+      set( { weeks: weeks || [], hasFetched: true, error: null } );
     } catch ( error ) {
       const errorMessage = error instanceof Error
         ? error.message

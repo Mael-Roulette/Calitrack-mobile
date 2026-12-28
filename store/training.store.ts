@@ -1,7 +1,7 @@
 import { getUserTrainings } from "@/lib/training.appwrite";
 import { Training } from "@/types";
-import { createGlobal as create } from "./index.store";
 import { useAuthStore } from ".";
+import { createGlobal as create } from "./index.store";
 
 interface TrainingStoreProps {
   trainings: Training[];
@@ -54,8 +54,8 @@ const useTrainingsStore = create<TrainingStoreProps>( ( set, get ) => ( {
     set( { isLoading: true, error: null } );
 
     try {
-      const trainings = await getUserTrainings() as unknown as Training[];
-      set( { trainings: trainings || [], error: null } );
+      const trainings = await getUserTrainings();
+      set( { trainings: trainings || [], hasFetched: true, error: null } );
     } catch ( error ) {
       const errorMessage = error instanceof Error
         ? error.message
